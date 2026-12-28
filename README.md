@@ -61,6 +61,7 @@
 | `test_result.txt` · `test_result_live.txt` | 로컬 · 라이브 마지막 테스트 결과 |
 | `shots/` · `shots_live/` | 로컬 · 라이브 스크린샷 (390px · 320px · 820px) |
 | `audit.py` · `audit_report.txt` | 2차 독립 재검수(공식 xls·CSV·최종 교재 ↔ 내장 데이터·225문항 재대조) |
+| `make_qr.py` | 라이브 주소 QR 코드 PNG 생성(segno) → `downloads/어문회_웹앱_QR/QR_어문회_6급II.png` |
 | `review_summary.md` | 1차·2차 검수 기록 |
 
 ## 빌드와 테스트
