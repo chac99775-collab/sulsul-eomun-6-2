@@ -39,7 +39,7 @@
 
 ## 라이브 배포 확인
 
-- `chac99775-collab/sulsul-eomun-6-2` main 브랜치 push 완료 (a `README.md`·`index.html`·검수 스크립트 포함).
+- `chac99775-collab/sulsul-eomun-6-2` main 브랜치 push 완료 (`README.md`·`index.html`·검수 스크립트 포함).
 - GitHub Pages 활성화 API(`POST /repos/chac99775-collab/sulsul-eomun-6-2/pages`) → **HTTP 403** `Resource not accessible by integration` (연동 토큰으로는 Pages 설정 불가).
 - 2026-12-28 14:05 기준 Pages 미설정(API 404·라이브 URL HTTP 404) → 성혜 님 `Settings → Pages`(`Deploy from a branch` · `main` · `/(root)` → Save) 설정 대기.
 - 설정 완료 후: 라이브 URL HTTP 200 · SHA-256 일치 확인 → `test_web.py --url https://chac99775-collab.github.io/sulsul-eomun-6-2/` 라이브 테스트(결과 `test_result_live.txt`, 스크린샷 `shots_live/`) → 이 항목 갱신.
