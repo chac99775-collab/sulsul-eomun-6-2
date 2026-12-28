@@ -37,10 +37,13 @@
 - `日`의 대표 낱말 `日曜日`은 같은 글자가 두 번 들어 빈칸 문제로 만들 수 없어, 빈칸 후보에서 제외하고 `每日`을 쓴다.
 - 선지 제외 규칙: 같은 훈음·같은 훈(동훈) 한자와 교재 보충 표시(`alts`)가 겹치는 한자를 제외.
 
-## 라이브 배포 확인
+## 라이브 배포 확인 (2026-12-28 14:12~14:15 · 검증 완료)
 
-- `chac99775-collab/sulsul-eomun-6-2` main 브랜치 push 완료 (`README.md`·`index.html`·검수 스크립트 포함).
-- GitHub Pages 활성화 API(`POST /repos/chac99775-collab/sulsul-eomun-6-2/pages`) → **HTTP 403** `Resource not accessible by integration` (연동 토큰으로는 Pages 설정 불가).
-- 2026-12-28 14:05 기준 Pages 미설정(API 404·라이브 URL HTTP 404) → 성혜 님 `Settings → Pages`(`Deploy from a branch` · `main` · `/(root)` → Save) 설정 대기.
-- 설정 완료 후: 라이브 URL HTTP 200 · SHA-256 일치 확인 → `test_web.py --url https://chac99775-collab.github.io/sulsul-eomun-6-2/` 라이브 테스트(결과 `test_result_live.txt`, 스크린샷 `shots_live/`) → 이 항목 갱신.
-- QR 코드 PNG: `downloads/어문회_웹앱_QR/QR_어문회_6급II.png` (1080×1080 · 오류정정 Q · 여백 4모듈 · OpenCV 디코드로 URL 일치 확인) — Pages 설정 후 실제 접속 가능해짐.
+- 2026-12-28 성혜 님이 `Settings → Pages`(`Deploy from a branch` · `main` · `/(root)` → Save) 설정을 완료. (참고: Pages 활성화 API `POST /repos/chac99775-collab/sulsul-eomun-6-2/pages`는 HTTP 403 `Resource not accessible by integration` — 연동 토큰으로는 설정 불가)
+- `gh api repos/chac99775-collab/sulsul-eomun-6-2/pages` → **`status: built`** · `html_url: https://chac99775-collab.github.io/sulsul-eomun-6-2/` · `source: main /` · `https_enforced: true`
+- 라이브 URL `https://chac99775-collab.github.io/sulsul-eomun-6-2/` → **HTTP 200** · 158,202바이트
+  - SHA-256 `febc36ed2ecdd6fb9a3b1948ad6b7685ed78e1640be94102da16d57bdbed8c57` = 로컬 `web_eomun_6_2/index.html` 해시와 **정확히 일치**
+- 라이브 Playwright 테스트(`LD_LIBRARY_PATH=… python3 web_eomun_6_2/test_web.py --url https://chac99775-collab.github.io/sulsul-eomun-6-2/`, 14:13~14:15): **217/217 통과** · console 오류 0 · page 오류 0
+  - 결과 `test_result_live.txt` · 스크린샷 30장 `shots_live/` (둘 다 `.gitignore` 대상이라 저장소에는 올리지 않음)
+- `shots_live/` 육안 확인: 홈(전체 225자 · 0/9 · 신습만 75자 탭 · 8급~6급Ⅱ 4등급 9회차 타일 · 하단 2단 버튼), 한자 카드(各 `각각 각` · 各國/各地 · 부수 口 · 총획 6획 · 시험 포인트 · 익혔어요), 퀴즈 피드백(角 `뿔 각` 정답 표시 · 대표 낱말 · 부수 · 시험 포인트), 225문항 완주 후 홈(9/9 완료 · 별 9개 · 등급별 2/2·3/3), 320px 가장 긴 훈음(樂) 문항·해설 — 모두 넘침·잘림 없음
+- QR 코드 PNG: `downloads/어문회_웹앱_QR/QR_어문회_6급II.png` (1080×1080 · 오류정정 Q · 여백 4모듈 · OpenCV 디코드로 URL 일치 확인) — 라이브 URL 접속 가능 상태 확인됨.
